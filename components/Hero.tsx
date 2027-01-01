@@ -10,7 +10,7 @@ export default function Hero() {
           {/* Left Content */}
           <div className="space-y-6 md:space-y-8">
             <div className="inline-block px-4 py-2 bg-accent/10 rounded-full">
-              <span className="text-accent font-medium text-sm md:text-base">
+              <span className="text-[#4F5FCB] font-medium text-sm md:text-base">
                 專業弱電系統施工商
               </span>
             </div>
@@ -49,8 +49,8 @@ export default function Hero() {
               <img 
                 src="/surveillance-night.jpg" 
                 alt="上誠通訊監視 - 專業夜間智慧監控系統，AI 即時偵測技術，高畫質成像，24小時守護您的安全"
-                width={1200}
-                height={900}
+                width={641}
+                height={438}
                 className="w-full h-full object-cover"
                 loading="eager"
                 fetchPriority="high"

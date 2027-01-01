@@ -61,164 +61,64 @@
 ## 📦 安裝與使用
 
 ### 環境需求
-- Node.js 18.0 或更高版本
-- npm 或 yarn 套件管理工具
+- Node.js 20（LTS）或更高版本
+- npm 套件管理工具
 
 ### 安裝步驟
 
 1. **Clone 專案**
 ```bash
-git clone https://github.com/your-username/shangcheng-security-website.git
+git clone https://github.com/y4611676/shangcheng-security-website.git
 cd shangcheng-security-website
 ```
 
 2. **安裝依賴套件**
 ```bash
-npm install
-# 或使用 yarn
-yarn install
+npm ci
 ```
 
 3. **啟動開發伺服器**
 ```bash
 npm run dev
-# 或使用 yarn
-yarn dev
 ```
 
 4. **開啟瀏覽器**
 前往 [http://localhost:3000](http://localhost:3000) 查看網站
 
+5. **本機檢查**
+```bash
+npm run lint
+npm run build
+```
+
+建置完成後，靜態檔案會輸出到 `out/` 目錄。
+
 ## 📤 部署到 GitHub Pages
 
-### 方法一：使用 GitHub Actions（推薦）
+本站使用自訂網域 `https://shangchengsecurity.com/`，並以 GitHub Actions 自動部署。
 
-1. **建立 GitHub Repository**
+**正式上線方式：將變更以一般 `git push` 推送到 `main` 分支。** 推送後，`.github/workflows/deploy.yml` 會自動安裝依賴、執行 `npm run build`，並把 `out/` 部署到 GitHub Pages。請使用一般推送，不要使用強制推送。
+
+### 首次設定（僅需一次）
+
+1. 確認遠端倉庫為 `https://github.com/y4611676/shangcheng-security-website.git`
+2. 前往 Repository → **Settings** → **Pages**
+3. **Source** 選擇 **GitHub Actions**
+4. 之後每次更新網站，只需：
+
 ```bash
-git init
 git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/your-username/your-repo-name.git
-git push -u origin main
+git commit -m "更新說明"
+git push origin main
 ```
 
-2. **建立 GitHub Actions 工作流程**
+5. 可在倉庫的 **Actions** 分頁查看建置與部署進度。網站會發布在 [https://shangchengsecurity.com/](https://shangchengsecurity.com/)。
 
-在專案根目錄建立 `.github/workflows/deploy.yml`：
+### 本機預覽靜態檔
 
-```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-          cache: 'npm'
-      
-      - name: Install dependencies
-        run: npm ci
-      
-      - name: Build
-        run: npm run build
-      
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
-
-  deploy:
-    environment:
-      name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-3. **設定 GitHub Pages**
-   - 前往 Repository > Settings > Pages
-   - Source 選擇「GitHub Actions」
-   - 推送程式碼後會自動部署
-
-### 方法二：手動部署
-
-1. **修改 `next.config.js`**
-
-如果您的 GitHub Pages URL 不是在根目錄（例如：`username.github.io/repo-name`），需要設定 basePath：
-
-```javascript
-const nextConfig = {
-  output: 'export',
-  basePath: '/repo-name', // 改成您的 repository 名稱
-  images: {
-    unoptimized: true,
-  },
-  trailingSlash: true,
-}
-```
-
-2. **建置與部署**
 ```bash
-# 建置靜態網站
 npm run build
-
-# 部署到 gh-pages 分支（需先安裝 gh-pages）
-npm install -g gh-pages
-gh-pages -d out
-```
-
-3. **設定 GitHub Pages**
-   - 前往 Repository > Settings > Pages
-   - Source 選擇 `gh-pages` 分支
-   - 點擊 Save
-
-### 方法三：使用 npm 腳本
-
-1. **安裝 gh-pages**
-```bash
-npm install --save-dev gh-pages
-```
-
-2. **在 `package.json` 加入部署腳本**
-```json
-{
-  "scripts": {
-    "deploy": "next build && gh-pages -d out"
-  }
-}
-```
-
-3. **執行部署**
-```bash
-npm run deploy
+npm run serve
 ```
 
 ## 🔧 客製化設定
@@ -233,14 +133,14 @@ colors: {
 }
 ```
 
-### 修改公司資訊
-編輯 `components/Contact.tsx` 中的 `contactInfo` 陣列。
+### 修改聯絡資訊
+電話、LINE、Email、地址與營業時間定義在 `lib/constants.ts`。畫面上的聯絡區塊會讀取這些常數。
 
 ### 修改服務項目
 編輯 `components/Services.tsx` 中的 `services` 陣列。
 
 ### 修改 SEO 資訊
-編輯 `app/layout.tsx` 中的 `metadata` 物件。
+編輯 `app/layout.tsx` 中的 `metadata` 物件與結構化資料。
 
 ## 📝 專案結構
 
@@ -257,10 +157,14 @@ shangcheng-security-website/
 │   ├── Services.tsx         # 施工項目
 │   ├── Contact.tsx          # 聯絡我們
 │   └── FloatingButton.tsx   # 浮動按鈕
+├── lib/
+│   └── constants.ts         # 聯絡資訊與營業時間
 ├── public/
 │   ├── robots.txt           # SEO robots 設定
 │   ├── sitemap.xml          # 網站地圖
 │   └── .nojekyll            # GitHub Pages 設定
+├── .github/workflows/
+│   └── deploy.yml           # 推送到 main 後自動部署
 ├── next.config.js           # Next.js 設定
 ├── tailwind.config.js       # Tailwind CSS 設定
 ├── tsconfig.json            # TypeScript 設定
@@ -278,15 +182,7 @@ shangcheng-security-website/
 
 ## 📞 聯絡資訊
 
-- **公司名稱**：上誠通訊監視
-- **電話**：03-4611676
-- **LINE**：@081kqduw
-- **Email**：shangchengsecurit@gmail.com
-- **地址**：桃園市中壢區中華路一段533號
-- **營業時間**：
-  - 週一至週五：09:00-18:00
-  - 週六：公休
-  - 週日：公休
+聯絡電話、LINE、Email、地址與營業時間請以 `lib/constants.ts` 為準。
 
 ## 📄 授權
 
@@ -295,4 +191,3 @@ shangcheng-security-website/
 ---
 
 **Built with ❤️ using Next.js & Tailwind CSS**
-
