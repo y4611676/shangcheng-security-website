@@ -57,7 +57,7 @@ export default function Contact() {
             立即獲得專屬弱電系統解決方案
           </h2>
           <p className="text-white/90 text-lg md:text-xl">
-            專業團隊提供免費現場評估，量身打造防護系統
+            師傅親自到場提供免費現場評估，量身打造防護系統
           </p>
 
           {/* CTA Buttons */}
@@ -115,11 +115,11 @@ export default function Contact() {
             <div>
               <h3 className="text-2xl font-bold text-white mb-4">關於上誠通訊</h3>
               <p className="text-white/90 leading-relaxed mb-6">
-                為家庭與企業打造安心防護的弱電系統施工商。我們擁有專業的技術團隊與豐富的施工經驗，致力於提供最優質的安全防護解決方案。從規劃、施工到維護，全程提供專業服務，讓您的安全無後顧之憂。
+                為家庭與企業打造安心防護的弱電系統施工商。從評估到施工由同一位師傅負責，並具備豐富的施工經驗，致力於提供最優質的安全防護解決方案。從規劃、施工到維護，全程親自處理，讓您的安全無後顧之憂。
               </p>
               <div className="flex flex-wrap gap-3">
                 <span className="px-4 py-2 bg-white/20 text-white rounded-full text-sm">
-                  專業施工團隊
+                  師傅親自施工
                 </span>
                 <span className="px-4 py-2 bg-white/20 text-white rounded-full text-sm">
                   經驗豐富
@@ -146,11 +146,6 @@ export default function Contact() {
                   <span>週日</span>
                   <span className="font-medium text-white/60">{BUSINESS_HOURS.sunday}</span>
                 </div>
-              </div>
-              <div className="mt-6 p-4 bg-accent/20 rounded-lg">
-                <p className="text-white/90 text-sm">
-                  💡 提供預約制的週末緊急服務，歡迎來電洽詢
-                </p>
               </div>
             </div>
           </div>

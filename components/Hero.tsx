@@ -96,7 +96,7 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-primary font-bold text-base md:text-lg">專業施工團隊</div>
+                  <div className="text-primary font-bold text-base md:text-lg">師傅親自施工</div>
                   <div className="text-gray-600 text-xs md:text-sm">安全可靠</div>
                 </div>
               </div>
