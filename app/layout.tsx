@@ -6,17 +6,17 @@ const OG_IMAGE = {
   url: '/surveillance-night.jpg',
   width: 641,
   height: 438,
-  alt: '上誠通訊監視 - 專業監控系統，AI智慧偵測，4K高畫質夜視，24小時守護您的安全',
+  alt: '上誠通訊監視 - 專業監控系統，AI智慧偵測，4K高畫質夜視，支援全天候錄影',
   type: 'image/jpeg',
 } as const
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: '上誠通訊監視 - 專業弱電系統施工廠商 | 24小時智慧守護 | 桃園中壢監控系統',
+    default: '上誠通訊監視 - 專業弱電系統施工廠商 | 全天候錄影 | 桃園中壢監控系統',
     template: '%s | 上誠通訊監視',
   },
-  description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統、廣播系統、電話總機等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。專業施工團隊，免費現場評估，24小時服務，是您值得信賴的弱電工程合作夥伴。',
+  description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統、廣播系統、電話總機等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。專業施工團隊，免費現場評估，監控系統支援全天候錄影，是您值得信賴的弱電工程合作夥伴。',
   keywords: '監控系統,弱電工程,門禁系統,保全系統,網路工程,廣播系統,電話總機,對講機,AI智慧偵測,桃園監控,中壢監控,上誠通訊,監視系統,安全防護,弱電施工,監控安裝,門禁安裝,桃園弱電,中壢弱電,弱電系統規劃,監控系統維修,智慧監控,4K監控,夜視監控,雲端監控',
   authors: [{ name: '上誠通訊監視' }],
   creator: '上誠通訊監視',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: '上誠通訊監視 - 專業弱電系統施工廠商 | 桃園中壢監控系統',
-    description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。專業施工團隊，免費現場評估，24小時服務。',
+    description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。專業施工團隊，免費現場評估，監控系統支援全天候錄影。',
     url: SITE_URL,
     siteName: '上誠通訊監視',
     type: 'website',
@@ -48,8 +48,6 @@ export const metadata: Metadata = {
     title: '上誠通訊監視 - 專業弱電系統施工廠商 | 桃園中壢監控系統',
     description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。',
     images: [OG_IMAGE],
-    creator: '@shangchengsecurity',
-    site: '@shangchengsecurity',
   },
   robots: {
     index: true,
@@ -117,7 +115,7 @@ export default function RootLayout({
     '@id': 'https://shangchengsecurity.com/#organization',
     name: '上誠通訊監視',
     alternateName: '上誠通訊',
-    description: '專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等服務。桃園中壢地區專業施工，採用最新 AI 智慧偵測技術，24小時守護您的安全。',
+    description: '專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等服務。桃園中壢地區專業施工，採用最新 AI 智慧偵測技術，監控系統支援全天候錄影。',
     url: 'https://shangchengsecurity.com',
     telephone: '+886-3-4611676',
     email: 'shangchengsecurit@gmail.com',
@@ -405,11 +403,6 @@ export default function RootLayout({
       },
     ],
     sameAs: [],
-    foundingDate: '2020',
-    numberOfEmployees: {
-      '@type': 'QuantitativeValue',
-      value: '10-50',
-    },
     areaServed: {
       '@type': 'City',
       name: '桃園市',
@@ -422,7 +415,7 @@ export default function RootLayout({
     '@type': 'ImageObject',
     url: 'https://shangchengsecurity.com/surveillance-night.jpg',
     contentUrl: 'https://shangchengsecurity.com/surveillance-night.jpg',
-    caption: '上誠通訊監視 - 專業夜間智慧監控系統，AI 即時偵測技術，高畫質成像，24小時守護您的安全',
+    caption: '上誠通訊監視 - 專業夜間智慧監控系統，AI 即時偵測技術，高畫質成像，支援全天候錄影',
     description: '專業監控系統展示，採用 AI 智慧偵測技術，配備 4K 高畫質夜視功能',
     width: 641,
     height: 438,
@@ -493,8 +486,6 @@ export default function RootLayout({
         <meta name="DC.publisher" content="上誠通訊監視" />
         <meta name="DC.language" content="zh-TW" />
         <meta name="DC.coverage" content="桃園市" />
-
-        <meta name="twitter:site:id" content="@shangchengsecurity" />
 
         {/* 結構化資料 */}
         <script

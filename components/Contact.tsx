@@ -119,7 +119,7 @@ export default function Contact() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <span className="px-4 py-2 bg-white/20 text-white rounded-full text-sm">
-                  專業認證
+                  專業施工團隊
                 </span>
                 <span className="px-4 py-2 bg-white/20 text-white rounded-full text-sm">
                   經驗豐富

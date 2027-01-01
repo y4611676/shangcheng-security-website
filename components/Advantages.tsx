@@ -61,7 +61,7 @@ export default function Advantages() {
         </svg>
       ),
       title: '雲端儲存方案',
-      description: '加密儲存影像，資料永不遺失',
+      description: '雲端備份，降低資料遺失風險',
       details: '提供安全的雲端備份服務，採用多重加密技術，確保影像資料安全無虞，隨時隨地都能查看。',
       color: 'from-cyan-500 to-cyan-600'
     }
@@ -117,8 +117,8 @@ export default function Advantages() {
         {/* Additional Features */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
           <div className="p-6 bg-secondary rounded-xl">
-            <div className="text-3xl font-bold text-primary mb-2">100%</div>
-            <div className="text-gray-600">客戶滿意度</div>
+            <div className="text-3xl font-bold text-primary mb-2">在地</div>
+            <div className="text-gray-600">服務</div>
           </div>
           <div className="p-6 bg-secondary rounded-xl">
             <div className="text-3xl font-bold text-primary mb-2">4K</div>
