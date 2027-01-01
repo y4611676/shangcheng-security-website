@@ -12,6 +12,7 @@ export default function FloatingButton() {
       {/* Floating Consultation Button */}
       <button
         onClick={() => scrollToSection('contact')}
+        aria-label="立即諮詢"
         className={`fixed bottom-6 right-6 z-40 px-6 py-4 bg-gradient-to-r from-accent to-primary text-white rounded-full shadow-2xl hover:shadow-3xl hover:scale-110 transition-all duration-300 flex items-center space-x-3 ${
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
         }`}
@@ -31,6 +32,7 @@ export default function FloatingButton() {
       <div className="fixed bottom-24 right-6 z-40 flex flex-col gap-3 sm:hidden">
         <a
           href={CONTACT_INFO.phone.link}
+          aria-label="撥打電話"
           className="w-14 h-14 bg-white text-primary rounded-full shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -46,6 +48,7 @@ export default function FloatingButton() {
           href={CONTACT_INFO.line.link}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="加入 LINE"
           className="w-14 h-14 bg-[#00B900] text-white rounded-full shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
         >
           <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -58,6 +61,7 @@ export default function FloatingButton() {
       {isVisible && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="回到頂端"
           className="fixed bottom-6 left-6 z-40 w-12 h-12 bg-white text-primary rounded-full shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

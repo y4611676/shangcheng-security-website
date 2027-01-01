@@ -99,7 +99,7 @@ export default function Advantages() {
               </h3>
 
               {/* Description */}
-              <p className="text-accent font-medium text-lg mb-4">
+              <p className="text-[#4F5FCB] font-medium text-lg mb-4">
                 {advantage.description}
               </p>
 

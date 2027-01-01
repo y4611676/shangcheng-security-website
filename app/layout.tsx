@@ -1,8 +1,17 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
+const SITE_URL = 'https://shangchengsecurity.com/'
+const OG_IMAGE = {
+  url: '/surveillance-night.jpg',
+  width: 641,
+  height: 438,
+  alt: '上誠通訊監視 - 專業監控系統，AI智慧偵測，4K高畫質夜視，24小時守護您的安全',
+  type: 'image/jpeg',
+} as const
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://shangchengsecurity.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: '上誠通訊監視 - 專業弱電系統施工廠商 | 24小時智慧守護 | 桃園中壢監控系統',
     template: '%s | 上誠通訊監視',
@@ -22,18 +31,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: '上誠通訊監視 - 專業弱電系統施工廠商 | 桃園中壢監控系統',
     description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。專業施工團隊，免費現場評估，24小時服務。',
-    url: 'https://shangchengsecurity.com',
+    url: SITE_URL,
     siteName: '上誠通訊監視',
     type: 'website',
     locale: 'zh_TW',
     alternateLocale: ['zh-CN', 'en'],
     images: [
       {
-        url: '/surveillance-night.jpg',
-        width: 1200,
-        height: 630,
-        alt: '上誠通訊監視 - 專業監控系統，AI智慧偵測，4K高畫質夜視，24小時守護您的安全',
-        type: 'image/jpeg',
+        ...OG_IMAGE,
         secureUrl: 'https://shangchengsecurity.com/surveillance-night.jpg',
       },
     ],
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '上誠通訊監視 - 專業弱電系統施工廠商 | 桃園中壢監控系統',
     description: '上誠通訊監視是桃園中壢地區專業弱電系統施工廠商，提供監控系統、網路工程、門禁系統、保全系統等完整服務。採用最新 AI 智慧偵測技術，配備 4K 高畫質夜視功能與雲端儲存方案，為家庭與企業打造全方位安全防護解決方案。',
-    images: ['/surveillance-night.jpg'],
+    images: [OG_IMAGE],
     creator: '@shangchengsecurity',
     site: '@shangchengsecurity',
   },
@@ -63,10 +68,10 @@ export const metadata: Metadata = {
     google: 'pc5kQR6Iby5-_IkdwBcx6XkwWGrpgbRVqpweS_0kzwg',
   },
   alternates: {
-    canonical: 'https://shangchengsecurity.com',
+    canonical: SITE_URL,
     languages: {
-      'zh-TW': 'https://shangchengsecurity.com',
-      'zh-CN': 'https://shangchengsecurity.com',
+      'zh-TW': SITE_URL,
+      'zh-CN': SITE_URL,
     },
   },
   category: '弱電系統工程',
@@ -83,13 +88,11 @@ export const metadata: Metadata = {
   ],
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
     title: '上誠通訊監視',
   },
   other: {
     'mobile-web-app-capable': 'yes',
-    'apple-mobile-web-app-capable': 'yes',
-    'apple-mobile-web-app-status-bar-style': 'black-translucent',
     'content-language': 'zh-TW',
     'copyright': '© 2025 上誠通訊監視 All rights reserved.',
     'rating': 'general',
@@ -99,7 +102,6 @@ export const metadata: Metadata = {
     'target': 'all',
     'audience': 'all',
     'X-UA-Compatible': 'IE=edge,chrome=1',
-    'format-detection': 'telephone=no',
   },
 }
 
@@ -267,30 +269,6 @@ export default function RootLayout({
         },
       ],
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      reviewCount: '100',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    review: [
-      {
-        '@type': 'Review',
-        author: {
-          '@type': 'Person',
-          name: '客戶評價',
-        },
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: '5',
-          bestRating: '5',
-          worstRating: '1',
-        },
-        reviewBody: '專業的弱電系統施工服務，技術團隊經驗豐富，服務態度優良，值得信賴。',
-        datePublished: '2025-01-01',
-      },
-    ],
   }
 
   // 網站結構化資料
@@ -311,14 +289,6 @@ export default function RootLayout({
     },
     copyrightYear: '2025',
     potentialAction: [
-      {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: 'https://shangchengsecurity.com/?s={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
-      },
       {
         '@type': 'ReadAction',
         target: 'https://shangchengsecurity.com',
@@ -454,37 +424,14 @@ export default function RootLayout({
     contentUrl: 'https://shangchengsecurity.com/surveillance-night.jpg',
     caption: '上誠通訊監視 - 專業夜間智慧監控系統，AI 即時偵測技術，高畫質成像，24小時守護您的安全',
     description: '專業監控系統展示，採用 AI 智慧偵測技術，配備 4K 高畫質夜視功能',
-    width: 1200,
-    height: 900,
+    width: 641,
+    height: 438,
     encodingFormat: 'image/jpeg',
     license: 'https://shangchengsecurity.com',
     copyrightHolder: {
       '@type': 'Organization',
       name: '上誠通訊監視',
     },
-  }
-
-  // 評價結構化資料
-  const reviewData = {
-    '@context': 'https://schema.org',
-    '@type': 'Review',
-    itemReviewed: {
-      '@type': 'LocalBusiness',
-      name: '上誠通訊監視',
-      '@id': 'https://shangchengsecurity.com/#organization',
-    },
-    author: {
-      '@type': 'Person',
-      name: '客戶評價',
-    },
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: '5',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    reviewBody: '專業的弱電系統施工服務，技術團隊經驗豐富，服務態度優良，值得信賴。',
-    datePublished: '2025-01-01',
   }
 
   // 服務結構化資料
@@ -517,43 +464,28 @@ export default function RootLayout({
   return (
     <html lang="zh-TW">
       <head>
-        {/* 基礎 SEO */}
-        <link rel="canonical" href="https://shangchengsecurity.com" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="manifest" href="/manifest.json" />
-        
-        {/* hreflang 標籤 */}
-        <link rel="alternate" hrefLang="zh-TW" href="https://shangchengsecurity.com" />
-        <link rel="alternate" hrefLang="zh-CN" href="https://shangchengsecurity.com" />
-        <link rel="alternate" hrefLang="x-default" href="https://shangchengsecurity.com" />
-        
+
+        {/* x-default 未包含在 metadata.alternates.languages */}
+        <link rel="alternate" hrefLang="x-default" href={SITE_URL} />
+
         {/* DNS Prefetch 和 Preconnect */}
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        
-        {/* Preload 關鍵資源 */}
-        <link rel="preload" href="/surveillance-night.jpg" as="image" type="image/jpeg" fetchPriority="high" />
-        
+
         {/* 地理標籤 */}
         <meta name="geo.region" content="TW-TAO" />
         <meta name="geo.placename" content="桃園市中壢區" />
         <meta name="geo.position" content="24.9936;121.3010" />
         <meta name="ICBM" content="24.9936, 121.3010" />
-        
-        {/* 更多 Meta 標籤 */}
+
+        {/* 語言與 Dublin Core（未由 Metadata API 產生） */}
         <meta httpEquiv="Content-Language" content="zh-TW" />
         <meta name="language" content="zh-TW" />
-        <meta name="content-language" content="zh-TW" />
-        <meta name="copyright" content="© 2025 上誠通訊監視 All rights reserved." />
-        <meta name="rating" content="general" />
-        <meta name="revisit-after" content="7 days" />
-        <meta name="distribution" content="global" />
-        <meta name="coverage" content="worldwide" />
-        <meta name="target" content="all" />
-        <meta name="audience" content="all" />
         <meta name="DC.title" content="上誠通訊監視 - 專業弱電系統施工廠商" />
         <meta name="DC.creator" content="上誠通訊監視" />
         <meta name="DC.subject" content="弱電系統工程、監控系統、安全防護" />
@@ -561,24 +493,9 @@ export default function RootLayout({
         <meta name="DC.publisher" content="上誠通訊監視" />
         <meta name="DC.language" content="zh-TW" />
         <meta name="DC.coverage" content="桃園市" />
-        
-        {/* Apple 相關標籤 */}
-        <meta name="apple-mobile-web-app-title" content="上誠通訊監視" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        
-        {/* 更多 Open Graph 標籤 */}
-        <meta property="og:image:secure_url" content="https://shangchengsecurity.com/surveillance-night.jpg" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:locale:alternate" content="zh_CN" />
-        <meta property="og:locale:alternate" content="en_US" />
-        
-        {/* 更多 Twitter Card 標籤 */}
-        <meta name="twitter:image:alt" content="上誠通訊監視 - 專業監控系統，AI智慧偵測，4K高畫質夜視，24小時守護您的安全" />
+
         <meta name="twitter:site:id" content="@shangchengsecurity" />
-        
+
         {/* 結構化資料 */}
         <script
           type="application/ld+json"
@@ -606,10 +523,6 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewData) }}
-        />
-        <script
-          type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData) }}
         />
       </head>
@@ -617,6 +530,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-
