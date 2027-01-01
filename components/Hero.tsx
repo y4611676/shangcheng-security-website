@@ -16,13 +16,13 @@ export default function Hero() {
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
-              24 小時
+              全天候錄影
               <br />
-              智慧守護
+              智慧監控
             </h1>
             
             <p className="text-gray-600 text-lg md:text-xl leading-relaxed">
-              專業弱電系統施工商，為家庭與企業提供全方位安全防護解決方案。採用最新 AI 智慧偵測技術，確保每一刻都在守護之下。
+              專業弱電系統施工商，為家庭與企業提供全方位安全防護解決方案。採用最新 AI 智慧偵測技術，協助您掌握現場狀況。
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -48,7 +48,7 @@ export default function Hero() {
               {/* 夜間監控攝影機圖片 */}
               <img 
                 src="/surveillance-night.jpg" 
-                alt="上誠通訊監視 - 專業夜間智慧監控系統，AI 即時偵測技術，高畫質成像，24小時守護您的安全"
+                alt="上誠通訊監視 - 專業夜間智慧監控系統，AI 即時偵測技術，高畫質成像，支援全天候錄影"
                 width={641}
                 height={438}
                 className="w-full h-full object-cover"
@@ -96,7 +96,7 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-primary font-bold text-base md:text-lg">專業認證</div>
+                  <div className="text-primary font-bold text-base md:text-lg">師傅親自施工</div>
                   <div className="text-gray-600 text-xs md:text-sm">安全可靠</div>
                 </div>
               </div>
